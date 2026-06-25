@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pixel Pet</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f0f1a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .app {
+      text-align: center;
+      background: #1a1a2e;
+      padding: 20px;
+      border-radius: 15px;
+      width: 300px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .pet-box {
+      margin: 20px 0;
+    }
+
+    #pet {
+      font-size: 60px;
+      transition: transform 0.2s;
+    }
+
+    .buttons button {
+      margin: 5px;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #3b82f6;
+      color: white;
+    }
+
+    .buttons button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+    <h1>🐾 Pixel Pet</h1>
+
+    <div class="pet-box">
+      <div id="pet">🐱</div>
+      <p id="petName">Unnamed Pet</p>
+    </div>
+
+    <div class="stats">
+      <p>❤️ Happiness: <span id="happy">50</span></p>
+      <p>🍗 Hunger: <span id="hunger">50</span></p>
+    </div>
+
+    <div class="buttons">
+      <button onclick="feedPet()">Feed</button>
+      <button onclick="playPet()">Play</button>
+      <button onclick="renamePet()">Rename</button>
+      <button onclick="resetPet()">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    let happy = 50;
+    let hunger = 50;
+
+    let petName = localStorage.getItem("petName") || "Unnamed Pet";
+
+    function updateUI() {
+      document.getElementById("happy").innerText = happy;
+      document.getElementById("hunger").innerText = hunger;
+      document.getElementById("petName").innerText = petName;
+
+      localStorage.setItem("happy", happy);
+      localStorage.setItem("hunger", hunger);
+      localStorage.setItem("petName", petName);
+    }
+
+    function feedPet() {
+      hunger = Math.max(0, hunger - 10);
+      happy = Math.min(100, happy + 5);
+      animatePet();
+      updateUI();
+    }
+
+    function playPet() {
+      happy = Math.min(100, happy + 10);
+      hunger = Math.min(100, hunger + 5);
+      animatePet();
+      updateUI();
+    }
+
+    function renamePet() {
+      let name = prompt("Name your pet:");
+      if (name) petName = name;
+      updateUI();
+    }
+
+    function resetPet() {
+      happy = 50;
+      hunger = 50;
+      petName = "Unnamed Pet";
+      updateUI();
+    }
+
+    function animatePet() {
+      let pet = document.getElementById("pet");
+      pet.style.transform = "scale(1.2)";
+      setTimeout(() => pet.style.transform = "scale(1)", 150);
+    }
+
+    setInterval(() => {
+      hunger = Math.min(100, hunger + 1);
+      happy = Math.max(0, happy - 1);
+      updateUI();
+    }, 3000);
+
+    window.onload = () => {
+      happy = Number(localStorage.getItem("happy")) || 50;
+      hunger = Number(localStorage.getItem("hunger")) || 50;
+      updateUI();
+    };
+  </script>
+
+</body>
+</html>
